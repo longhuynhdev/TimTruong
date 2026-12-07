@@ -14,7 +14,7 @@ public static class MajorProjections
 {
     /// <summary>
     /// Projects a major with its full per-year offering data and every admission
-    /// requirement (all years, combos and exam types). Years and requirements are
+    /// requirement (all years, combos and methods). Years and requirements are
     /// ordered newest-first, matching how schools publish điểm chuẩn.
     /// </summary>
     public static readonly Expression<Func<Major, MajorWithRequirementsDto>> ToDto = m => new MajorWithRequirementsDto(
@@ -35,14 +35,27 @@ public static class MajorProjections
             ))
             .ToList(),
         m.AdmissionRequirements
-            .OrderByDescending(r => r.Year)
-            .ThenBy(r => r.ExamType)
+            .OrderByDescending(r => r.AdmissionMethod.Year)
+            .ThenBy(r => r.AdmissionMethod.Code)
             .Select(r => new AdmissionRequirementDto(
                 r.Id,
-                r.ExamType.ToString(),
+                r.AdmissionMethod.Year,
+                new AdmissionMethodDto(
+                    r.AdmissionMethod.Code,
+                    r.AdmissionMethod.Name,
+                    r.AdmissionMethod.Category,
+                    r.AdmissionMethod.MaxScore,
+                    r.AdmissionMethod.Description,
+                    r.AdmissionMethod.FormulaExpr,
+                    r.AdmissionMethod.FormulaStatus,
+                    r.AdmissionMethod.SourceUrl
+                ),
+                r.AdmissionMethod.FormulaStatus != FormulaStatus.Verified ? null
+                    : r.AdmissionMethod.FormulaExpr == StandardFormulas.Thpt ? ExamType.THPTQG
+                    : r.AdmissionMethod.FormulaExpr == StandardFormulas.DgnlHcm ? ExamType.ĐGNL
+                    : null,
                 r.Score,
-                r.SubjectCombination.HasValue ? r.SubjectCombination.Value.ToString() : null,
-                r.Year,
+                r.SubjectCombinations,
                 r.SourceUrl
             ))
             .ToList()

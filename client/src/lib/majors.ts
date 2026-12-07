@@ -1,4 +1,5 @@
 import type {
+	AdmissionMethod,
 	AdmissionRequirement,
 	ExamType,
 	MajorWithRequirements,
@@ -37,14 +38,12 @@ export function formatTuition(
 	return `${amount} ${unitWord}/${suffix}`;
 }
 
-/** Group requirements by examType. */
-export function groupRequirements(reqs: AdmissionRequirement[]) {
-	const byType: Record<string, AdmissionRequirement[]> = {};
-	for (const r of reqs) {
-		(byType[r.examType] ??= []).push(r);
-	}
-	return byType;
-}
+/**
+ * Block key: one block per method lineage (code) and scale, so scores on different
+ * scales never share a table block or a chart axis even if a school reused a code.
+ */
+const methodKey = (r: AdmissionRequirement) =>
+	`${r.method.code}|${r.method.maxScore}`;
 
 export function uniqueSorted<T>(arr: T[]): T[] {
 	return [...new Set(arr)].sort() as T[];
@@ -52,52 +51,67 @@ export function uniqueSorted<T>(arr: T[]): T[] {
 
 /** One merged group of combos plus its per-year score line (years ascending). */
 export interface ScoreSeries {
-	combos: string[]; // merged combos that share the same per-year scores, e.g. ["A00","A01"]
+	// merged combos that share the same per-year scores, e.g. ["A00","A01"];
+	// empty = "mọi tổ hợp" (one cutoff for every combo, or a method without combos)
+	combos: string[];
 	points: { year: number; score: number | null }[]; // null = chưa công bố
 }
 
-/** All score series for one exam type (one chart facet / one table block). */
-export interface ExamSeries {
-	examType: string;
+/** All score series for one method (one chart facet / one table block). */
+export interface MethodSeries {
+	key: string;
+	method: AdmissionMethod; // as of the latest year in the block
 	years: number[]; // ascending
 	series: ScoreSeries[];
 }
 
+// Marks the "every combo" column so it never merges with a real combo.
+const ALL_COMBOS = "";
+
 /**
- * Build per-exam-type merged score series from a major's requirements — the single
+ * Build per-method merged score series from a major's requirements — the single
  * source of truth behind both the điểm-chuẩn table and the trend chart. Combos whose
  * per-year score signature is identical (incl. nulls) merge into one series, so a school
  * where A00/A01/D01/D07 share the same cutoff each year shows one line/column, while a
  * combo missing some years stays separate. Years are ascending (the table reverses for
- * display). A block with no combos collapses to a single series with `combos: []`.
+ * display). Blocks are ordered by the method's latest year (newest first), then code.
  */
-export function buildScoreSeries(reqs: AdmissionRequirement[]): ExamSeries[] {
-	const byType = groupRequirements(reqs);
-	return Object.keys(byType)
-		.sort()
-		.map((examType) => {
-			const rows = byType[examType];
+export function buildScoreSeries(reqs: AdmissionRequirement[]): MethodSeries[] {
+	const byKey: Record<string, AdmissionRequirement[]> = {};
+	for (const r of reqs) {
+		(byKey[methodKey(r)] ??= []).push(r);
+	}
+	return Object.entries(byKey)
+		.map(([key, rows]) => {
+			const latest = rows.reduce((a, b) => (b.year > a.year ? b : a));
 			const years = uniqueSorted(rows.map((r) => r.year));
-			const combos = uniqueSorted(
-				rows.map((r) => r.subjectCombination ?? ""),
-			).filter(Boolean);
 
-			// year → combo → score ("" combo when the school lists no tổ hợp).
+			// year → combo → score; a row covering several combos fills each of them.
 			const lookup: Record<number, Record<string, number | null>> = {};
 			for (const r of rows) {
-				(lookup[r.year] ??= {})[r.subjectCombination ?? ""] = r.score;
+				const combos =
+					r.subjectCombinations.length > 0 ? r.subjectCombinations : [ALL_COMBOS];
+				for (const c of combos) {
+					(lookup[r.year] ??= {})[c] = r.score;
+				}
 			}
+			const keys = uniqueSorted(
+				rows.flatMap((r) =>
+					r.subjectCombinations.length > 0 ? r.subjectCombinations : [ALL_COMBOS],
+				),
+			);
 
-			const keys = combos.length > 0 ? combos : [""];
 			const bySig = new Map<string, string[]>();
 			const order: string[][] = [];
 			for (const combo of keys) {
-				const sig = years
-					.map((y) => {
-						const s = lookup[y]?.[combo];
-						return s == null ? "·" : String(s);
-					})
-					.join("|");
+				const sig =
+					(combo === ALL_COMBOS ? "all:" : "") +
+					years
+						.map((y) => {
+							const s = lookup[y]?.[combo];
+							return s == null ? "·" : String(s);
+						})
+						.join("|");
 				const existing = bySig.get(sig);
 				if (existing) {
 					existing.push(combo);
@@ -109,19 +123,27 @@ export function buildScoreSeries(reqs: AdmissionRequirement[]): ExamSeries[] {
 			}
 
 			const series: ScoreSeries[] = order.map((group) => ({
-				combos: combos.length > 0 ? group : [],
+				combos: group.filter((c) => c !== ALL_COMBOS),
 				points: years.map((y) => ({
 					year: y,
 					score: lookup[y]?.[group[0]] ?? null,
 				})),
 			}));
 
-			return { examType, years, series };
-		});
+			return { key, method: latest.method, years, series };
+		})
+		.sort(
+			(a, b) =>
+				b.years[b.years.length - 1] - a.years[a.years.length - 1] ||
+				a.method.code.localeCompare(b.method.code),
+		);
 }
 
+/** "Thang 100" style suffix for a method's score scale. */
+export const scaleLabel = (m: AdmissionMethod) => `thang ${formatScore(m.maxScore)}`;
+
 /** ≥2 distinct years with a published (non-null) score — enough to draw a trend. */
-export function hasScoreTrend(s: ExamSeries): boolean {
+export function hasScoreTrend(s: MethodSeries): boolean {
 	const scoredYears = new Set<number>();
 	for (const series of s.series) {
 		for (const p of series.points) {
@@ -140,9 +162,10 @@ export const isNewMajor = (m: MajorWithRequirements) =>
 	m.admissionRequirements.length > 0 && !hasPublishedScore(m);
 
 /**
- * Latest-year điểm chuẩn for a major, scoped to one exam type (so THPT's 0–30
- * scale never mixes with ĐGNL's 0–1200). Picks the most recent year that has a
- * published cutoff, then the min/max score across combos that year.
+ * Latest-year điểm chuẩn for a major, scoped to the methods directly comparable with
+ * the quick-search exam type (so THPT's 0–30 scale never mixes with ĐGNL's 0–1200 or a
+ * composite's 0–100). Picks the most recent year that has a published cutoff, then the
+ * min/max score across combos that year.
  * Returns null when the major has no published cutoff for this exam type.
  */
 export function latestCutoff(
@@ -150,7 +173,7 @@ export function latestCutoff(
 	examType: ExamType,
 ): { year: number; min: number; max: number } | null {
 	const scored = m.admissionRequirements.filter(
-		(r) => r.examType === examType && r.score != null,
+		(r) => r.quickExam === examType && r.score != null,
 	);
 	if (scored.length === 0) return null;
 	const year = Math.max(...scored.map((r) => r.year));

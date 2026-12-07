@@ -1,0 +1,13 @@
+# Năm 2026 UIT chỉ xét tuyển tổng hợp (cùng toàn hệ thống ĐHQG-HCM).
+# Chưa tìm được công thức chính thức (hệ số chỉ có từ nguồn thứ cấp) nên chưa ghi formula.
+
+[[methods]]
+code = "TONGHOP"
+name = "Xét tuyển tổng hợp"
+category = "TONG_HOP"
+max_score = 100
+description = """
+Kết hợp điểm thi tốt nghiệp THPT, điểm thi đánh giá năng lực ĐHQG-HCM và học bạ THPT, quy về
+thang 100. Điểm trúng tuyển đã bao gồm điểm cộng và điểm ưu tiên.
+"""
+source = "https://tuyensinh.uit.edu.vn/2026-thong-bao-diem-trung-tuyen-theo-phuong-thuc-xet-tuyen-tong-hop"

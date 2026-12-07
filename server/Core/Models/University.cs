@@ -59,4 +59,5 @@ public class University
     public ICollection<Dormitory> Dormitories { get; set; } = new List<Dormitory>();
     public ICollection<UniversityRanking> Rankings { get; set; } = new List<UniversityRanking>();
     public ICollection<UniversityImage> Images { get; set; } = new List<UniversityImage>();
+    public ICollection<AdmissionMethod> AdmissionMethods { get; set; } = new List<AdmissionMethod>();
 }

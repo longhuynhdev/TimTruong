@@ -7,10 +7,11 @@ import { LinePath } from "@visx/shape";
 import { defaultStyles, TooltipWithBounds, useTooltip } from "@visx/tooltip";
 import {
 	buildScoreSeries,
-	type ExamSeries,
 	formatScore,
 	hasScoreTrend,
+	type MethodSeries,
 	type ScoreSeries,
+	scaleLabel,
 } from "@/lib/majors";
 import type { AdmissionRequirement } from "@/types";
 
@@ -21,11 +22,8 @@ interface MajorScoreChartProps {
 // Small palette — merging keeps the line count low (usually 1–3 per facet).
 const PALETTE = ["#2563eb", "#16a34a", "#db2777", "#d97706", "#7c3aed"];
 
-const examTypeLabel = (examType: string) =>
-	examType === "THPTQG" ? "Tốt nghiệp THPT" : "Đánh giá năng lực";
-
 const seriesLabel = (s: ScoreSeries) =>
-	s.combos.length > 0 ? s.combos.join(", ") : "ĐHQG-HCM";
+	s.combos.length > 0 ? s.combos.join(", ") : "Mọi tổ hợp";
 
 const HEIGHT = 200;
 const MARGIN = { top: 12, right: 16, bottom: 28, left: 40 };
@@ -36,7 +34,7 @@ interface TooltipDatum {
 	labels: string[]; // every series whose dot sits on this exact point
 }
 
-const Facet = ({ block }: { block: ExamSeries }) => {
+const Facet = ({ block }: { block: MethodSeries }) => {
 	// visx 4's <ParentSize> wraps children in an absolute, overflow-hidden box sized to
 	// the parent — with an auto-height parent that box is 0px tall and clips the chart.
 	// Measure width on a normal-flow div instead.
@@ -213,8 +211,9 @@ const Facet = ({ block }: { block: ExamSeries }) => {
 };
 
 /**
- * Trend chart of điểm chuẩn over years, one faceted line chart per exam type (THPTQG and
- * ĐGNL never share a Y axis — different score scales). Renders nothing unless a facet has
+ * Trend chart of điểm chuẩn over years, one faceted line chart per admission method
+ * (methods never share a Y axis — different score scales, and a composite score is not
+ * comparable with the THPT score it replaced). Renders nothing unless a facet has
  * ≥2 years of published scores, so single-year majors fall back to the table alone.
  */
 const MajorScoreChart = ({ requirements }: MajorScoreChartProps) => {
@@ -224,9 +223,9 @@ const MajorScoreChart = ({ requirements }: MajorScoreChartProps) => {
 	return (
 		<div className="mt-4 space-y-4">
 			{blocks.map((block) => (
-				<div key={block.examType}>
+				<div key={block.key}>
 					<p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">
-						Xu hướng điểm chuẩn · {examTypeLabel(block.examType)}
+						Xu hướng điểm chuẩn · {block.method.name} ({scaleLabel(block.method)})
 					</p>
 					<div className="rounded-md border border-border p-2">
 						<div className="flex flex-wrap gap-x-3 gap-y-1 px-1 pb-1">

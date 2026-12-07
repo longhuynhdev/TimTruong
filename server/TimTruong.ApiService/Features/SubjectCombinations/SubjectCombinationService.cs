@@ -30,17 +30,21 @@ public class SubjectCombinationService : ISubjectCombinationService
     {
         _logger.LogInformation("Getting all subject combinations with usage counts");
 
-        // One grouped query: per combination, distinct majors and distinct universities.
-        var usage = await _context.AdmissionRequirements
-            .Where(r => r.SubjectCombination != null)
-            .GroupBy(r => r.SubjectCombination!.Value)
-            .Select(g => new
+        // Combos live in an array column, so expand and count in memory (the table is small).
+        // A cutoff with an empty combo list ("every combo") names no combo and is not counted.
+        var rows = await _context.AdmissionRequirements
+            .Where(r => r.SubjectCombinations.Count > 0)
+            .Select(r => new { r.MajorId, r.Major.UniversityId, r.SubjectCombinations })
+            .ToListAsync();
+
+        var usage = rows
+            .SelectMany(r => r.SubjectCombinations.Select(c => new { Combination = c, r.MajorId, r.UniversityId }))
+            .GroupBy(x => x.Combination)
+            .ToDictionary(g => g.Key, g => new
             {
-                Combination = g.Key,
-                MajorCount = g.Select(r => r.MajorId).Distinct().Count(),
-                UniversityCount = g.Select(r => r.Major.UniversityId).Distinct().Count(),
-            })
-            .ToDictionaryAsync(x => x.Combination);
+                MajorCount = g.Select(x => x.MajorId).Distinct().Count(),
+                UniversityCount = g.Select(x => x.UniversityId).Distinct().Count(),
+            });
 
         // Merge with the full enum so every combination shows (0 when unused).
         return Enum.GetValues<SubjectCombination>()
@@ -66,7 +70,7 @@ public class SubjectCombinationService : ISubjectCombinationService
         // Distinct majors (a major may appear across multiple years) admitting by this combination,
         // with their university, fetched flat then grouped in memory by university.
         var rows = await _context.AdmissionRequirements
-            .Where(r => r.SubjectCombination == combination)
+            .Where(r => r.SubjectCombinations.Contains(combination))
             .Select(r => new
             {
                 MajorId = r.MajorId,

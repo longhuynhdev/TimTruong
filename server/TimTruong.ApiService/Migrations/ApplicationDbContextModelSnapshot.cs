@@ -21,6 +21,61 @@ namespace TimTruong.ApiService.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Core.Models.AdmissionMethod", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("Category")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasMaxLength(50)
+                        .HasColumnType("character varying(50)");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("FormulaExamples")
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("FormulaExpr")
+                        .HasColumnType("text");
+
+                    b.Property<int>("FormulaStatus")
+                        .HasColumnType("integer");
+
+                    b.Property<decimal>("MaxScore")
+                        .HasColumnType("numeric");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<string>("SourceUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("UniversityId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UniversityId", "Year", "Code")
+                        .IsUnique();
+
+                    b.ToTable("AdmissionMethods");
+                });
+
             modelBuilder.Entity("Core.Models.AdmissionRequirement", b =>
                 {
                     b.Property<int>("Id")
@@ -29,7 +84,7 @@ namespace TimTruong.ApiService.Migrations
 
                     NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
 
-                    b.Property<int>("ExamType")
+                    b.Property<int>("AdmissionMethodId")
                         .HasColumnType("integer");
 
                     b.Property<int>("MajorId")
@@ -42,15 +97,16 @@ namespace TimTruong.ApiService.Migrations
                         .HasMaxLength(500)
                         .HasColumnType("character varying(500)");
 
-                    b.Property<int?>("SubjectCombination")
-                        .HasColumnType("integer");
-
-                    b.Property<int>("Year")
-                        .HasColumnType("integer");
+                    b.PrimitiveCollection<int[]>("SubjectCombinations")
+                        .IsRequired()
+                        .HasColumnType("integer[]");
 
                     b.HasKey("Id");
 
-                    b.HasIndex("MajorId");
+                    b.HasIndex("AdmissionMethodId");
+
+                    b.HasIndex("MajorId", "AdmissionMethodId", "SubjectCombinations")
+                        .IsUnique();
 
                     b.ToTable("AdmissionRequirements");
                 });
@@ -84,6 +140,38 @@ namespace TimTruong.ApiService.Migrations
                     b.HasIndex("UniversityId");
 
                     b.ToTable("Campuses");
+                });
+
+            modelBuilder.Entity("Core.Models.ConversionTable", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Key")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("Points")
+                        .IsRequired()
+                        .HasColumnType("jsonb");
+
+                    b.Property<string>("SourceUrl")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("Year")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("Key", "Year")
+                        .IsUnique();
+
+                    b.ToTable("ConversionTables");
                 });
 
             modelBuilder.Entity("Core.Models.Dormitory", b =>
@@ -373,13 +461,32 @@ namespace TimTruong.ApiService.Migrations
                     b.ToTable("UniversityDormitories");
                 });
 
+            modelBuilder.Entity("Core.Models.AdmissionMethod", b =>
+                {
+                    b.HasOne("Core.Models.University", "University")
+                        .WithMany("AdmissionMethods")
+                        .HasForeignKey("UniversityId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("University");
+                });
+
             modelBuilder.Entity("Core.Models.AdmissionRequirement", b =>
                 {
+                    b.HasOne("Core.Models.AdmissionMethod", "AdmissionMethod")
+                        .WithMany("Requirements")
+                        .HasForeignKey("AdmissionMethodId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
                     b.HasOne("Core.Models.Major", "Major")
                         .WithMany("AdmissionRequirements")
                         .HasForeignKey("MajorId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
+
+                    b.Navigation("AdmissionMethod");
 
                     b.Navigation("Major");
                 });
@@ -472,6 +579,11 @@ namespace TimTruong.ApiService.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Core.Models.AdmissionMethod", b =>
+                {
+                    b.Navigation("Requirements");
+                });
+
             modelBuilder.Entity("Core.Models.Dormitory", b =>
                 {
                     b.Navigation("Images");
@@ -486,6 +598,8 @@ namespace TimTruong.ApiService.Migrations
 
             modelBuilder.Entity("Core.Models.University", b =>
                 {
+                    b.Navigation("AdmissionMethods");
+
                     b.Navigation("Campuses");
 
                     b.Navigation("Images");

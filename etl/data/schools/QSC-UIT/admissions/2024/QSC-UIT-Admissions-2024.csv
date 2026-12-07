@@ -1,63 +1,62 @@
-UniversityCode,MajorCode,MajorName,Method,SubjectCombination,MaxScore,Score,Note,SourceUrl
-QSC,7340122,Thương Mại Điện Tử,ĐGNL,,1200,870,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7460108,Khoa Học Dữ Liệu,ĐGNL,,1200,935,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7480101,Khoa Học Máy Tính,ĐGNL,,1200,925,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7480102,Mạng Máy Tính Và Truyền Thông Dữ Liệu,ĐGNL,,1200,855,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7480103,Kỹ Thuật Phần Mềm,ĐGNL,,1200,926,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7480104,Hệ Thống Thông Tin,ĐGNL,,1200,880,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7480104_TT,Hệ Thống Thông Tin (Ct Tiên Tiến),ĐGNL,,1200,850,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7480106,Kỹ Thuật Máy Tính,ĐGNL,,1200,888,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7480107,Trí Tuệ Nhân Tạo,ĐGNL,,1200,980,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7480201,Công Nghệ Thông Tin,ĐGNL,,1200,915,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),ĐGNL,,1200,850,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7480202,An Toàn Thông Tin,ĐGNL,,1200,910,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,75202a1,Thiết Kế Vi Mạch,ĐGNL,,1200,910,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
-QSC,7340122,Thương Mại Điện Tử,THPTQG,A00,30,26.12,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7340122,Thương Mại Điện Tử,THPTQG,A01,30,26.12,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7340122,Thương Mại Điện Tử,THPTQG,D01,30,26.12,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7340122,Thương Mại Điện Tử,THPTQG,D07,30,26.12,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7460108,Khoa Học Dữ Liệu,THPTQG,A00,30,27.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7460108,Khoa Học Dữ Liệu,THPTQG,A01,30,27.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7460108,Khoa Học Dữ Liệu,THPTQG,D01,30,27.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7460108,Khoa Học Dữ Liệu,THPTQG,D07,30,27.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480101,Khoa Học Máy Tính,THPTQG,A00,30,27.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480101,Khoa Học Máy Tính,THPTQG,A01,30,27.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480101,Khoa Học Máy Tính,THPTQG,D01,30,27.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480101,Khoa Học Máy Tính,THPTQG,D07,30,27.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480107,Trí Tuệ Nhân Tạo,THPTQG,A00,30,28.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480107,Trí Tuệ Nhân Tạo,THPTQG,A01,30,28.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480107,Trí Tuệ Nhân Tạo,THPTQG,D01,30,28.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480107,Trí Tuệ Nhân Tạo,THPTQG,D07,30,28.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480102,Mạng Máy Tính Và Truyền Thông Dữ Liệu,THPTQG,A00,30,25.7,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480102,Mạng Máy Tính Và Truyền Thông Dữ Liệu,THPTQG,A01,30,25.7,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480102,Mạng Máy Tính Và Truyền Thông Dữ Liệu,THPTQG,D01,30,25.7,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480102,Mạng Máy Tính Và Truyền Thông Dữ Liệu,THPTQG,D07,30,25.7,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480103,Kỹ Thuật Phần Mềm,THPTQG,A00,30,26.85,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480103,Kỹ Thuật Phần Mềm,THPTQG,A01,30,26.85,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480103,Kỹ Thuật Phần Mềm,THPTQG,D01,30,26.85,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480103,Kỹ Thuật Phần Mềm,THPTQG,D07,30,26.85,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480104,Hệ Thống Thông Tin,THPTQG,A00,30,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480104,Hệ Thống Thông Tin,THPTQG,A01,30,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480104,Hệ Thống Thông Tin,THPTQG,D01,30,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480104,Hệ Thống Thông Tin,THPTQG,D07,30,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480104_TT,Hệ Thống Thông Tin (Ct Tiên Tiến),THPTQG,A01,30,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480104_TT,Hệ Thống Thông Tin (Ct Tiên Tiến),THPTQG,D01,30,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480104_TT,Hệ Thống Thông Tin (Ct Tiên Tiến),THPTQG,D07,30,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480106,Kỹ Thuật Máy Tính,THPTQG,A00,30,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480106,Kỹ Thuật Máy Tính,THPTQG,A01,30,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480201,Công Nghệ Thông Tin,THPTQG,A00,30,27.1,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480201,Công Nghệ Thông Tin,THPTQG,A01,30,27.1,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480201,Công Nghệ Thông Tin,THPTQG,D01,30,27.1,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480201,Công Nghệ Thông Tin,THPTQG,D07,30,27.1,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),THPTQG,A00,30,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),THPTQG,A01,30,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),THPTQG,D01,30,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),THPTQG,D07,30,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),THPTQG,D06,30,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480202,An Toàn Thông Tin,THPTQG,A00,30,26.77,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480202,An Toàn Thông Tin,THPTQG,A01,30,26.77,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480202,An Toàn Thông Tin,THPTQG,D01,30,26.77,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,7480202,An Toàn Thông Tin,THPTQG,D07,30,26.77,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,75202a1,Thiết Kế Vi Mạch,THPTQG,A00,30,26.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-QSC,75202a1,Thiết Kế Vi Mạch,THPTQG,A01,30,26.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
-,,,,,,,,
+UniversityCode,MajorCode,MajorName,MethodCode,SubjectCombinations,Score,Note,SourceUrl
+QSC,7340122,Thương Mại Điện Tử,DGNL,,870,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7460108,Khoa Học Dữ Liệu,DGNL,,935,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7480101,Khoa Học Máy Tính,DGNL,,925,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7480102,Mạng Máy Tính Và Truyền Thông Dữ Liệu,DGNL,,855,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7480103,Kỹ Thuật Phần Mềm,DGNL,,926,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7480104,Hệ Thống Thông Tin,DGNL,,880,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7480104_TT,Hệ Thống Thông Tin (Ct Tiên Tiến),DGNL,,850,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7480106,Kỹ Thuật Máy Tính,DGNL,,888,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7480107,Trí Tuệ Nhân Tạo,DGNL,,980,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7480201,Công Nghệ Thông Tin,DGNL,,915,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),DGNL,,850,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7480202,An Toàn Thông Tin,DGNL,,910,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,75202a1,Thiết Kế Vi Mạch,DGNL,,910,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-tuyen-dua-tren-ket-qua-ky-thi-danh-gia-nang-luc-do-dhqg-hcm-chuc-nam-2024
+QSC,7340122,Thương Mại Điện Tử,THPT,A00,26.12,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7340122,Thương Mại Điện Tử,THPT,A01,26.12,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7340122,Thương Mại Điện Tử,THPT,D01,26.12,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7340122,Thương Mại Điện Tử,THPT,D07,26.12,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7460108,Khoa Học Dữ Liệu,THPT,A00,27.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7460108,Khoa Học Dữ Liệu,THPT,A01,27.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7460108,Khoa Học Dữ Liệu,THPT,D01,27.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7460108,Khoa Học Dữ Liệu,THPT,D07,27.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480101,Khoa Học Máy Tính,THPT,A00,27.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480101,Khoa Học Máy Tính,THPT,A01,27.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480101,Khoa Học Máy Tính,THPT,D01,27.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480101,Khoa Học Máy Tính,THPT,D07,27.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480107,Trí Tuệ Nhân Tạo,THPT,A00,28.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480107,Trí Tuệ Nhân Tạo,THPT,A01,28.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480107,Trí Tuệ Nhân Tạo,THPT,D01,28.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480107,Trí Tuệ Nhân Tạo,THPT,D07,28.3,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480102,Mạng Máy Tính Và Truyền Thông Dữ Liệu,THPT,A00,25.7,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480102,Mạng Máy Tính Và Truyền Thông Dữ Liệu,THPT,A01,25.7,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480102,Mạng Máy Tính Và Truyền Thông Dữ Liệu,THPT,D01,25.7,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480102,Mạng Máy Tính Và Truyền Thông Dữ Liệu,THPT,D07,25.7,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480103,Kỹ Thuật Phần Mềm,THPT,A00,26.85,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480103,Kỹ Thuật Phần Mềm,THPT,A01,26.85,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480103,Kỹ Thuật Phần Mềm,THPT,D01,26.85,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480103,Kỹ Thuật Phần Mềm,THPT,D07,26.85,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480104,Hệ Thống Thông Tin,THPT,A00,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480104,Hệ Thống Thông Tin,THPT,A01,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480104,Hệ Thống Thông Tin,THPT,D01,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480104,Hệ Thống Thông Tin,THPT,D07,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480104_TT,Hệ Thống Thông Tin (Ct Tiên Tiến),THPT,A01,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480104_TT,Hệ Thống Thông Tin (Ct Tiên Tiến),THPT,D01,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480104_TT,Hệ Thống Thông Tin (Ct Tiên Tiến),THPT,D07,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480106,Kỹ Thuật Máy Tính,THPT,A00,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480106,Kỹ Thuật Máy Tính,THPT,A01,26.25,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480201,Công Nghệ Thông Tin,THPT,A00,27.1,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480201,Công Nghệ Thông Tin,THPT,A01,27.1,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480201,Công Nghệ Thông Tin,THPT,D01,27.1,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480201,Công Nghệ Thông Tin,THPT,D07,27.1,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),THPT,A00,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),THPT,A01,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),THPT,D01,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),THPT,D07,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480201_N,Công Nghệ Thông Tin (Việt Nhật),THPT,D06,25.55,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480202,An Toàn Thông Tin,THPT,A00,26.77,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480202,An Toàn Thông Tin,THPT,A01,26.77,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480202,An Toàn Thông Tin,THPT,D01,26.77,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,7480202,An Toàn Thông Tin,THPT,D07,26.77,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,75202a1,Thiết Kế Vi Mạch,THPT,A00,26.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024
+QSC,75202a1,Thiết Kế Vi Mạch,THPT,A01,26.5,,https://tuyensinh.uit.edu.vn/2024-thong-bao-diem-chuan-xet-tuyen-theo-phuong-thuc-xet-ket-qua-thi-tot-nghiep-thpt-nam-2024

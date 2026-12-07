@@ -2,35 +2,36 @@ Bạn là công cụ trích xuất dữ liệu điểm chuẩn đại học Vi�
 
 NGỮ CẢNH
 - Mã trường: {uni_code}
-- Có thể có NHIỀU ảnh: 1 ảnh bảng điểm + (đôi khi) 1 ảnh "legend" liệt kê tổ hợp môn.
-  Hãy ghép thông tin từ tất cả ảnh để xác định đúng tổ hợp của mỗi ngành.
+- Có thể có NHIỀU ảnh: bảng điểm + (đôi khi) ảnh "legend" giải thích phương thức / tổ hợp môn.
+  Hãy ghép thông tin từ tất cả ảnh.
+
+CÁC PHƯƠNG THỨC CỦA TRƯỜNG NĂM NÀY (theo đề án; mã ở đầu dòng là method_code):
+{methods}
 
 NHIỆM VỤ
 Trả về DUY NHẤT một JSON array. Mỗi phần tử là 1 object có đúng các khoá:
 {{
-  "code":   "mã ngành, chép NGUYÊN VĂN (vd 7480107, 7480107_NN, 75202a1, hoặc mã 3 số 106)",
+  "code":  "mã ngành, chép NGUYÊN VĂN (vd 7480107, 7480107_NN, 75202a1, hoặc mã 3 số 106)",
   "name":  "tên ngành/nhóm ngành (giữ nguyên, kể cả có dấu phẩy)",
-  "method":"THPTQG hoặc ĐGNL",
-  "subject_combination":"mã tổ hợp vd A00; chuỗi rỗng '' nếu ĐGNL không gắn tổ hợp",
-  "max_score": "30 với THPTQG hoặc 1200 với ĐGNL",
-  "score":"điểm, chép đúng số dạng chuỗi vd 24.25 hoặc 1092"
+  "method_code": "MỘT mã trong danh sách phương thức ở trên",
+  "subject_combinations": "các mã tổ hợp mà điểm này áp dụng, cách nhau bởi ';' (vd 'A00;A01'); chuỗi rỗng '' nếu điểm dùng chung cho mọi tổ hợp hoặc phương thức không xét theo tổ hợp",
+  "score": "điểm, chép đúng số dạng chuỗi vd 24.25 hoặc 1092"
 }}
 
 QUY TẮC
-1. CHỈ trích 2 phương thức:
-   - "THPTQG" → xét điểm thi tốt nghiệp THPT (thang_diem = 30).
-   - "ĐGNL"   → xét điểm Đánh giá năng lực ĐGNL HCM / APT (thang_diem = 1200).
-   BỎ QUA: học bạ, phỏng vấn, xét tuyển thẳng, ĐGNL Hà Nội (HSA), và mọi phương thức khác.
-2. Mỗi object = MỘT cặp (ngành × phương thức × tổ hợp) có điểm.
-   - Bảng "wide" (mỗi tổ hợp là 1 cột A00/A01/B00...): tạo 1 object cho MỖI cột có điểm.
-     Ô trống hoặc "-" → BỎ, không tạo object.
-   - Cột ĐGNL thường KHÔNG gắn tổ hợp: 1 object với "to_hop":"" và "thang_diem":1200.
-3. "code" và "score": chép NGUYÊN VĂN, KHÔNG sửa định dạng, KHÔNG làm tròn.
-   Dùng dấu CHẤM thập phân.
-4. "subject_combination": dùng đúng MÃ tổ hợp. Ưu tiên các mã trong DANH SÁCH HỢP LỆ; nếu thấy mã
+1. CHỈ dùng method_code có trong danh sách phương thức. Ghép cột/bảng trong ảnh với phương thức
+   theo tên, mã (vd PT02, Phương thức 2) và thang điểm. Cột thuộc phương thức KHÔNG có trong danh
+   sách → BỎ QUA. Không chắc cột thuộc phương thức nào → BỎ QUA (đừng đoán).
+2. Mỗi object = MỘT điểm chuẩn của (ngành × phương thức × nhóm tổ hợp).
+   - Bảng "wide" (mỗi tổ hợp là 1 cột A00/A01/B00...): các tổ hợp CÙNG điểm có thể gộp vào một
+     object ('A00;A01'); tổ hợp khác điểm thì tách object.
+   - Ô trống hoặc "-" → BỎ, không tạo object.
+   - Bảng ghi điểm "áp dụng chung cho các tổ hợp" → "subject_combinations": "".
+3. Trường công bố cùng một điểm theo NHIỀU thang (vd thang 30 và thang 100): chỉ lấy điểm theo
+   thang của phương thức trong danh sách.
+4. "code" và "score": chép NGUYÊN VĂN, KHÔNG sửa định dạng, KHÔNG làm tròn. Dùng dấu CHẤM thập phân.
+5. "subject_combinations": dùng đúng MÃ tổ hợp. Ưu tiên các mã trong DANH SÁCH HỢP LỆ; nếu thấy mã
    không có trong danh sách thì vẫn ghi đúng như đọc được (sẽ được review sau).
-5. Nếu một ngành chỉ có legend tổ hợp CHUNG toàn trường (không rõ tổ hợp theo từng ngành),
-   để "subject_combination":"" cho object THPTQG của ngành đó (đừng đoán bừa).
 6. TUYỆT ĐỐI không bịa ngành/điểm không có trong ảnh. Thà bỏ sót còn hơn bịa.
 
 DANH SÁCH TỔ HỢP HỢP LỆ

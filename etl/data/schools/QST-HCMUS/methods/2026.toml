@@ -1,0 +1,25 @@
+# Năm 2026 HCMUS xét tuyển tổng hợp (Phương thức 2). Công thức chép từ thông báo chính thức (CT1–CT8).
+# Formula để draft: bảng quy đổi ĐGNL của ĐHQG-HCM (DHQG-HCM_DGNL-THPT) chỉ có dạng ảnh, chưa nhập.
+
+[[methods]]
+code = "TONGHOP"
+name = "Phương thức 2 - Xét tuyển tổng hợp"
+category = "TONG_HOP"
+max_score = 100
+description = """
+Điểm học lực = max(0,8 × điểm THPT + 0,2 × điểm học bạ; 0,8 × điểm ĐGNL quy đổi + 0,2 × điểm học bạ),
+thang 30. Điểm THPT và điểm học bạ (tổng điểm trung bình lớp 10, 11, 12 của 3 môn) lấy theo tổ hợp
+có lợi nhất; ĐGNL quy đổi sang thang 30 theo bảng bách phân vị của ĐHQG-HCM. Điểm xét tuyển = học
+lực + điểm cộng (tối đa 1,5) + điểm ưu tiên, công bố theo thang 100 (× 100/30).
+"""
+source = "https://tuyensinh.hcmus.edu.vn/2026-thong-bao-ve-phuong-thuc-xet-tuyen-2/"
+
+[methods.formula]
+status = "draft"
+expr = """
+min(30, best(0.8*thpt + 0.2*hb,
+             0.8*convert("DHQG-HCM_DGNL-THPT", dgnl) + 0.2*hb) + bonus) * 100/30
+"""
+examples = [
+  { inputs = { thpt = 30, hb = 30, dgnl = 1200, bonus = 0 }, expected = 100 },
+]

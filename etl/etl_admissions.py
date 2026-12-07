@@ -1,4 +1,8 @@
-"""ETL điểm chuẩn: data/schools/{Code}-{Short}/admissions/{Year}/{School}-Admissions-{Year}.csv → bảng AdmissionRequirements."""
+"""ETL điểm chuẩn: data/schools/{Code}-{Short}/admissions/{Year}/{School}-Admissions-{Year}.csv → bảng AdmissionRequirements.
+
+Mỗi dòng = điểm chuẩn của 1 ngành theo 1 phương thức (MethodCode, khai báo trong methods/{Year}.toml,
+nạp bằng etl_methods.py trước). SubjectCombinations: các tổ hợp cách nhau bởi ';', để trống = mọi tổ hợp.
+"""
 
 import argparse
 import csv
@@ -8,20 +12,20 @@ import re
 from decimal import Decimal, InvalidOperation
 
 from db import get_connection
-from enums import parse_exam_type, parse_subject_combination
+from enums import parse_subject_combination
 
 SCHOOLS_DIR = os.path.join(os.path.dirname(__file__), "data", "schools")
 
 COL_CODE = "MajorCode"
-COL_METHOD = "Method"
-COL_COMBO = "SubjectCombination"
+COL_METHOD = "MethodCode"
+COL_COMBOS = "SubjectCombinations"
 COL_SCORE = "Score"
 COL_SOURCE = "SourceUrl"
 
 INSERT_SQL = """
     INSERT INTO "AdmissionRequirements"
-        ("MajorId", "ExamType", "Score", "SubjectCombination", "Year", "SourceUrl")
-    VALUES (%(major_id)s, %(exam_type)s, %(score)s, %(combo)s, %(year)s, %(source_url)s)
+        ("MajorId", "AdmissionMethodId", "Score", "SubjectCombinations", "SourceUrl")
+    VALUES (%(major_id)s, %(method_id)s, %(score)s, %(combos)s, %(source_url)s)
 """
 UPDATE_SQL = """
     UPDATE "AdmissionRequirements"
@@ -79,28 +83,40 @@ def resolve_files(args_list):
     return files
 
 
-def load_file(path: str, year: int):
+def load_file(path: str):
     """Đọc 1 CSV → list dòng đã chuẩn hoá/convert. Trả (rows, errors)."""
     rows, errors = [], []
     with open(path, encoding="utf-8") as f:
-        for lineno, raw in enumerate(csv.DictReader(f), start=2):
+        reader = csv.DictReader(f)
+        missing = {COL_CODE, COL_METHOD, COL_COMBOS, COL_SCORE} - set(reader.fieldnames or [])
+        if missing:
+            return [], [f"thiếu cột {sorted(missing)} (định dạng mới: MethodCode, SubjectCombinations)"]
+        for lineno, raw in enumerate(reader, start=2):
             code = (raw.get(COL_CODE) or "").strip()
             if not code:
                 continue
 
-            exam_type = parse_exam_type(raw.get(COL_METHOD, ""))
-            if exam_type is None:
-                errors.append(f"dòng {lineno}: phương thức lạ '{raw.get(COL_METHOD)}' — bỏ")
+            method = (raw.get(COL_METHOD) or "").strip()
+            if not method:
+                errors.append(f"dòng {lineno} ({code}): thiếu MethodCode — bỏ")
                 continue
 
-            combo = parse_subject_combination(raw.get(COL_COMBO, ""))
-            if combo == "UNKNOWN":
-                errors.append(f"dòng {lineno} ({code}): tổ hợp lạ '{raw.get(COL_COMBO)}' — bỏ (mở rộng enum trước)")
+            combos, bad = set(), []
+            for part in (raw.get(COL_COMBOS) or "").split(";"):
+                if not part.strip():
+                    continue
+                combo = parse_subject_combination(part)
+                if combo == "UNKNOWN":
+                    bad.append(part.strip())
+                else:
+                    combos.add(combo)
+            if bad:
+                errors.append(f"dòng {lineno} ({code}): tổ hợp lạ {bad} — bỏ (mở rộng enum trước)")
                 continue
 
             score_raw = (raw.get(COL_SCORE) or "").strip()
             if not score_raw:
-                score = None  # tổ hợp có xét nhưng chưa công bố điểm (ngành mới / chưa tới mùa)
+                score = None  # phương thức có xét nhưng chưa công bố điểm (ngành mới / chưa tới mùa)
             else:
                 try:
                     score = Decimal(score_raw)
@@ -109,21 +125,54 @@ def load_file(path: str, year: int):
                     continue
 
             rows.append({
+                "line": lineno,
                 "code": code,
-                "exam_type": exam_type,
-                "combo": combo,
+                "method": method,
+                "combos": sorted(combos),
                 "score": score,
-                "year": year,
-                # File cũ không có cột này → None (NULL)
                 "source_url": (raw.get(COL_SOURCE) or "").strip() or None,
             })
     return rows, errors
 
 
-def process_uni(cur, uni_code, uni_id, rows, src=""):
-    """Upsert AdmissionRequirements cho 1 trường. Trả (ins, upd, deleted, skipped).
+def find_overlaps(rows):
+    """Cùng ngành + phương thức thì các dòng không được chung tổ hợp; dòng 'mọi tổ hợp'
+    (SubjectCombinations rỗng) phải đứng một mình. Trả list lỗi."""
+    errors, by_key = [], {}
+    for r in rows:
+        by_key.setdefault((r["code"], r["method"]), []).append(r)
+    for (code, method), group in by_key.items():
+        if len(group) < 2:
+            continue
+        lines = ", ".join(str(r["line"]) for r in group)
+        if any(not r["combos"] for r in group):
+            errors.append(f"{code} {method}: dòng {lines} — dòng 'mọi tổ hợp' không được đi cùng dòng khác")
+            continue
+        seen = {}
+        for r in group:
+            for c in r["combos"]:
+                if c in seen:
+                    errors.append(f"{code} {method}: tổ hợp {c} lặp ở dòng {seen[c]} và {r['line']}")
+                seen[c] = r["line"]
+    return errors
 
-    `src` = nhãn file nguồn (vd 'QSC-UIT/admissions/2024/QSC-UIT-Admissions-2024.csv') để in trong cảnh báo SKIP."""
+
+def process_uni(cur, uni_id, year, rows, src=""):
+    """Upsert AdmissionRequirements cho 1 trường-năm. Trả (ins, upd, deleted, skipped)
+    hoặc None khi file tham chiếu phương thức chưa nạp.
+
+    `src` = nhãn file nguồn (vd 'QSC-UIT/admissions/2024/QSC-UIT-Admissions-2024.csv') để in trong cảnh báo."""
+    cur.execute(
+        'SELECT "Code", "Id" FROM "AdmissionMethods" WHERE "UniversityId" = %s AND "Year" = %s',
+        (uni_id, year),
+    )
+    method_id_by_code = dict(cur.fetchall())
+    unknown = sorted({r["method"] for r in rows} - set(method_id_by_code))
+    if unknown:
+        # A typo here would otherwise drop every row of that method; refuse the whole file.
+        print(f"  SKIP [{src}] MethodCode {unknown} không có trong methods/{year}.toml đã nạp (chạy etl_methods trước)")
+        return None
+
     # Khớp mã đúng nguyên văn + qua OldCode (mã năm cũ → ngành đã đổi mã).
     cur.execute('SELECT "Id", "Code", "OldCode" FROM "Majors" WHERE "UniversityId" = %s', (uni_id,))
     major_id_by_code = {}
@@ -133,7 +182,6 @@ def process_uni(cur, uni_code, uni_id, rows, src=""):
         if oldcode:
             major_id_by_code[oldcode] = id_
 
-    # Lọc dòng có major khớp
     valid, skipped = [], 0
     for r in rows:
         major_id = major_id_by_code.get(r["code"])
@@ -141,27 +189,24 @@ def process_uni(cur, uni_code, uni_id, rows, src=""):
             print(f"  SKIP [{src}] mã ngành '{r['code']}' — không có Major khớp (chạy etl_majors trước)")
             skipped += 1
             continue
-        valid.append({**r, "major_id": major_id})
+        valid.append({**r, "major_id": major_id, "method_id": method_id_by_code[r["method"]]})
 
     if not valid:
         return 0, 0, 0, skipped
 
-    major_ids = {r["major_id"] for r in valid}
-    years = {r["year"] for r in valid}
-
-    # Tải các requirement hiện có trong phạm vi (major ∈ file, year ∈ file)
+    # Phạm vi đồng bộ: các ngành có trong file × các phương thức của trường-năm này.
     cur.execute(
-        '''SELECT "Id", "MajorId", "ExamType", "SubjectCombination", "Year"
-             FROM "AdmissionRequirements"
-            WHERE "MajorId" = ANY(%s) AND "Year" = ANY(%s)''',
-        (list(major_ids), list(years)),
+        '''SELECT ar."Id", ar."MajorId", ar."AdmissionMethodId", ar."SubjectCombinations"
+             FROM "AdmissionRequirements" ar
+            WHERE ar."MajorId" = ANY(%s) AND ar."AdmissionMethodId" = ANY(%s)''',
+        (list({r["major_id"] for r in valid}), list(method_id_by_code.values())),
     )
-    existing = {(mid, et, sc, yr): id_ for id_, mid, et, sc, yr in cur.fetchall()}
+    existing = {(mid, am, tuple(sorted(sc))): id_ for id_, mid, am, sc in cur.fetchall()}
 
     ins = upd = 0
     csv_keys = set()
     for r in valid:
-        key = (r["major_id"], r["exam_type"], r["combo"], r["year"])
+        key = (r["major_id"], r["method_id"], tuple(r["combos"]))
         csv_keys.add(key)
         if key in existing:
             cur.execute(UPDATE_SQL, {"id": existing[key], "score": r["score"], "source_url": r["source_url"]})
@@ -170,7 +215,7 @@ def process_uni(cur, uni_code, uni_id, rows, src=""):
             cur.execute(INSERT_SQL, r)
             ins += 1
 
-    # Orphan: requirement cũ trong phạm vi (major, year) của file nhưng không còn trong CSV
+    # Orphan: dòng cũ trong phạm vi nhưng không còn trong CSV
     deleted = 0
     for key, id_ in existing.items():
         if key not in csv_keys:
@@ -205,10 +250,19 @@ def run(args_list=None):
                 print(f"  SKIP '{src}' — thư mục năm không hợp lệ (cần data/schools/{{Code}}-{{ShortName}}/admissions/{{Năm}}/{{...}}-Admissions-{{Năm}}.csv)")
                 continue
 
-            rows, errors = load_file(path, year)
+            rows, errors = load_file(path)
             for e in errors:
                 print(f"  [{src}] {e}")
-            ins, upd, deleted, skipped = process_uni(cur, uni_code, uni_id, rows, src)
+            overlaps = find_overlaps(rows)
+            if overlaps:
+                print(f"  SKIP [{src}] tổ hợp chồng chéo — không nạp file này:")
+                for e in overlaps:
+                    print(f"    {e}")
+                continue
+            result = process_uni(cur, uni_id, year, rows, src)
+            if result is None:
+                continue
+            ins, upd, deleted, skipped = result
             print(f"  {uni_code} {year}: +{ins} ~{upd} -{deleted} (skip {skipped})")
             tot_ins += ins
             tot_upd += upd

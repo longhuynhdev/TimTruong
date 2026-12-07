@@ -18,6 +18,8 @@ public class ApplicationDbContext : DbContext
     public DbSet<Major> Majors { get; set; }
     public DbSet<MajorYear> MajorYears { get; set; }
     public DbSet<AdmissionRequirement> AdmissionRequirements { get; set; }
+    public DbSet<AdmissionMethod> AdmissionMethods { get; set; }
+    public DbSet<ConversionTable> ConversionTables { get; set; }
     public DbSet<Dormitory> Dormitories { get; set; }
     public DbSet<UniversityRanking> UniversityRankings { get; set; }
     public DbSet<UniversityImage> UniversityImages { get; set; }
@@ -66,6 +68,42 @@ public class ApplicationDbContext : DbContext
             .WithMany(m => m.Years)
             .HasForeignKey(my => my.MajorId)
             .OnDelete(DeleteBehavior.Cascade);
+
+        // A method code is unique per school-year — also the ETL upsert key.
+        modelBuilder.Entity<AdmissionMethod>()
+            .HasIndex(am => new { am.UniversityId, am.Year, am.Code })
+            .IsUnique();
+
+        modelBuilder.Entity<AdmissionMethod>()
+            .HasOne(am => am.University)
+            .WithMany(u => u.AdmissionMethods)
+            .HasForeignKey(am => am.UniversityId)
+            .OnDelete(DeleteBehavior.Cascade);
+
+        modelBuilder.Entity<AdmissionMethod>()
+            .Property(am => am.FormulaExamples)
+            .HasColumnType("jsonb");
+
+        // Restrict: removing a method from its methods file must not silently drop
+        // published cutoffs; etl_methods.py reports such methods instead.
+        modelBuilder.Entity<AdmissionRequirement>()
+            .HasOne(r => r.AdmissionMethod)
+            .WithMany(am => am.Requirements)
+            .HasForeignKey(r => r.AdmissionMethodId)
+            .OnDelete(DeleteBehavior.Restrict);
+
+        // ETL upsert key. Overlapping combo sets of one major-method are rejected by etl_admissions.py.
+        modelBuilder.Entity<AdmissionRequirement>()
+            .HasIndex(r => new { r.MajorId, r.AdmissionMethodId, r.SubjectCombinations })
+            .IsUnique();
+
+        modelBuilder.Entity<ConversionTable>()
+            .HasIndex(t => new { t.Key, t.Year })
+            .IsUnique();
+
+        modelBuilder.Entity<ConversionTable>()
+            .Property(t => t.Points)
+            .HasColumnType("jsonb");
 
         // Facility / dormitory photos (R2 object keys). The same photo can't be listed twice
         // for one owner; the ETL (etl_images.py) relies on this to catch duplicate CSV rows.

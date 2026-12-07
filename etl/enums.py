@@ -1,21 +1,33 @@
 """Enum maps mirror các enum C# (EF Core lưu enum dạng int).
 
 PHẢI giữ đồng bộ với:
-  - server/Core/Models/Enums/ExamType.cs
+  - server/Core/Models/Enums/MethodCategory.cs
+  - server/Core/Models/Enums/FormulaStatus.cs
   - server/Core/Models/Enums/SubjectCombination.cs
   - server/Core/Models/Enums/RankingSystem.cs
   - server/Core/Models/Enums/TuitionFeeUnit.cs
 
-ExamType lưu theo thứ tự khai báo (THPTQG=0, ĐGNL=1).
+MethodCategory lưu theo thứ tự khai báo (Thpt=0, DgnlHcm=1, HocBa=2, TongHop=3, Other=4).
+FormulaStatus lưu theo thứ tự khai báo (None=0, Draft=1, Verified=2).
 SubjectCombination lưu theo giá trị int gán tường minh trong C#
 (quy ước: <base nhóm> + <số tổ hợp>, vd A00=100, D14=414, X01=501).
 RankingSystem lưu theo thứ tự khai báo (VNUR=0, QS=1, THE=2).
 TuitionFeeUnit lưu theo thứ tự khai báo (PerCredit=0, PerSemester=1, PerYear=2).
 """
 
-EXAM_TYPE = {
-    "THPTQG": 0,
-    "ĐGNL": 1,
+# Tên trong file methods/{Year}.toml → int của MethodCategory (C#).
+METHOD_CATEGORY = {
+    "THPT": 0,
+    "DGNL_HCM": 1,
+    "HOC_BA": 2,
+    "TONG_HOP": 3,
+    "OTHER": 4,
+}
+
+FORMULA_STATUS = {
+    "none": 0,
+    "draft": 1,
+    "verified": 2,
 }
 
 SUBJECT_COMBINATION = {
@@ -42,18 +54,6 @@ SUBJECT_COMBINATION = {
     # GROUP Y
     "Y08": 608,
 }
-
-# Thang điểm mặc định theo phương thức 
-THPTQG_MAX_SCORE = 30
-DGNL_HCM_MAX_SCORE = 1200
-
-DEFAULT_MAX_SCORE = {"THPTQG": THPTQG_MAX_SCORE, "ĐGNL": DGNL_HCM_MAX_SCORE}
-
-
-def parse_exam_type(value: str):
-    """'THPTQG'/'ĐGNL' → int. None nếu không hợp lệ."""
-    return EXAM_TYPE.get((value or "").strip())
-
 
 def parse_subject_combination(value: str):
     """'A00' → 100. Rỗng → None (hợp lệ cho ĐGNL). Lạ → 'UNKNOWN' sentinel."""

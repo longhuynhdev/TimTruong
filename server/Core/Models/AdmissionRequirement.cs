@@ -2,6 +2,10 @@ using System.ComponentModel.DataAnnotations;
 
 namespace Core.Models;
 
+/// <summary>
+/// A major's cutoff (điểm chuẩn) under one admission method. The year and the score
+/// scale come from <see cref="AdmissionMethod"/>.
+/// </summary>
 public class AdmissionRequirement
 {
     [Key]
@@ -10,29 +14,21 @@ public class AdmissionRequirement
     [Required]
     public int MajorId { get; set; }
 
-    /// <summary>
-    /// Exam type: THPTQG or ĐGNL
-    /// </summary>
     [Required]
-    public ExamType ExamType { get; set; }
+    public int AdmissionMethodId { get; set; }
 
     /// <summary>
-    /// Admission score threshold. Null means the subject combination is offered for this
-    /// year (known from the đề án) but the cutoff score has not been published yet —
-    /// e.g. a newly opened major, or before the admission season ends.
+    /// Cutoff on the method's scale. Null means the method is offered for this major
+    /// (known from the đề án) but the cutoff has not been published yet — e.g. a newly
+    /// opened major, or before the admission season ends.
     /// </summary>
     public decimal? Score { get; set; }
 
     /// <summary>
-    /// Subject combination (required for THPTQG, null for ĐGNL)
+    /// Combinations this cutoff applies to. Empty = every combination of the major
+    /// (schools often publish one cutoff for all combos, and ĐGNL has none).
     /// </summary>
-    public SubjectCombination? SubjectCombination { get; set; }
-
-    /// <summary>
-    /// Academic year this requirement applies to (e.g., 2024)
-    /// </summary>
-    [Required]
-    public int Year { get; set; }
+    public List<SubjectCombination> SubjectCombinations { get; set; } = [];
 
     /// <summary>
     /// Source page for this cutoff (the school's điểm chuẩn announcement).
@@ -43,6 +39,5 @@ public class AdmissionRequirement
 
     // Navigation properties
     public Major Major { get; set; } = null!;
+    public AdmissionMethod AdmissionMethod { get; set; } = null!;
 }
-
-

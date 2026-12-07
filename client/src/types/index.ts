@@ -56,14 +56,34 @@ export interface UniversityListItem {
 	rankings: Ranking[];
 }
 
+export type MethodCategory = "Thpt" | "DgnlHcm" | "HocBa" | "TongHop" | "Other";
+export type FormulaStatus = "None" | "Draft" | "Verified";
+
+// A school's admission method in one year (docs/ADMISSION_METHODS.md). code is stable
+// across years while the method stays the same; every cutoff is on maxScore.
+export interface AdmissionMethod {
+	code: string;
+	name: string;
+	category: MethodCategory;
+	maxScore: number;
+	// Công thức tính điểm bằng lời — luôn có
+	description: string;
+	formulaExpr: string | null;
+	formulaStatus: FormulaStatus;
+	sourceUrl: string | null;
+}
+
 // University detail — admission requirements and majors
 export interface AdmissionRequirement {
 	id: number;
-	examType: string;
-	// null = tổ hợp có xét nhưng chưa công bố điểm chuẩn (ngành mới / chưa tới mùa)
-	score: number | null;
-	subjectCombination: string | null;
 	year: number;
+	method: AdmissionMethod;
+	// Set only when the score compares directly with the quick-search input
+	quickExam: ExamType | null;
+	// null = phương thức có xét nhưng chưa công bố điểm chuẩn (ngành mới / chưa tới mùa)
+	score: number | null;
+	// Empty = cutoff applies to every combination of the major
+	subjectCombinations: string[];
 	// Nguồn công bố điểm chuẩn — thường dùng chung cho cả trường-năm
 	sourceUrl: string | null;
 }

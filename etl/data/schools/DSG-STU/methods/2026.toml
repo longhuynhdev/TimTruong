@@ -1,0 +1,12 @@
+# STU 2026 còn PT01.01, PT01.02 (học bạ) và PT04 (học bạ + THPT) chưa khai báo: chưa xác định được
+# thang điểm (trang tuyển sinh nhắc "thang 40 – PT kết hợp" nhưng không rõ điểm chuẩn công bố theo thang nào).
+
+[[methods]]
+code = "THPT"          # PT02
+standard = "THPT"
+source = "http://daotao3.stu.edu.vn/thongtintuyensinh/"
+
+[[methods]]
+code = "DGNL"          # PT03
+standard = "DGNL"
+source = "http://daotao3.stu.edu.vn/thongtintuyensinh/"

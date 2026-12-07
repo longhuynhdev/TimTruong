@@ -6,7 +6,7 @@ import {
 	PopoverTrigger,
 } from "@/components/ui/popover";
 import { useSubjectCombinationSubjects } from "@/hooks/useSubjectCombinations";
-import { buildScoreSeries, formatScore } from "@/lib/majors";
+import { buildScoreSeries, formatScore, scaleLabel } from "@/lib/majors";
 import type { AdmissionRequirement } from "@/types";
 
 /**
@@ -63,11 +63,9 @@ interface RequirementsTableProps {
 	requirements: AdmissionRequirement[];
 }
 
-const examTypeLabel = (examType: string) =>
-	examType === "THPTQG" ? "Tốt nghiệp THPT" : "Đánh giá năng lực";
-
 /**
- * Year × combo grid of điểm chuẩn, grouped by exam type. Combos sharing the same
+ * Year × combo grid of điểm chuẩn, one block per admission method (with its scale and
+ * the formula in words, since methods differ per school). Combos sharing the same
  * per-year score signature merge into one column (see `buildScoreSeries`, shared with
  * the trend chart so columns and lines always agree).
  */
@@ -78,13 +76,13 @@ export const RequirementsTable = ({ requirements }: RequirementsTableProps) => {
 
 	const blocks = buildScoreSeries(requirements);
 
-	// Nguồn công bố điểm chuẩn theo (examType, year) — các dòng cùng trường-năm
+	// Nguồn công bố điểm chuẩn theo (phương thức, năm) — các dòng cùng trường-năm
 	// thường chung một link, lấy link đầu tiên có giá trị.
-	const sourceByTypeYear = new Map<string, string>();
+	const sourceByMethodYear = new Map<string, string>();
 	for (const r of requirements) {
-		const key = `${r.examType}|${r.year}`;
-		if (r.sourceUrl && !sourceByTypeYear.has(key)) {
-			sourceByTypeYear.set(key, r.sourceUrl);
+		const key = `${r.method.code}|${r.method.maxScore}|${r.year}`;
+		if (r.sourceUrl && !sourceByMethodYear.has(key)) {
+			sourceByMethodYear.set(key, r.sourceUrl);
 		}
 	}
 
@@ -100,9 +98,26 @@ export const RequirementsTable = ({ requirements }: RequirementsTableProps) => {
 				);
 
 				return (
-					<div key={block.examType}>
-						<p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide mb-1.5">
-							{examTypeLabel(block.examType)}
+					<div key={block.key}>
+						<p className="text-xs font-semibold text-muted-foreground uppercase tracking-wide">
+							{block.method.name}{" "}
+							<span className="normal-case font-normal">
+								({scaleLabel(block.method)})
+							</span>
+							{block.method.sourceUrl && (
+								<a
+									href={block.method.sourceUrl}
+									target="_blank"
+									rel="noopener noreferrer"
+									title="Đề án / công thức của phương thức"
+									className="ml-1 inline-flex align-middle text-muted-foreground hover:text-primary"
+								>
+									<ExternalLink className="h-3 w-3" />
+								</a>
+							)}
+						</p>
+						<p className="text-xs text-muted-foreground mb-1.5">
+							{block.method.description}
 						</p>
 						<div className="overflow-x-auto rounded-md border border-border">
 							<table className="w-full border-collapse text-xs">
@@ -160,11 +175,9 @@ export const RequirementsTable = ({ requirements }: RequirementsTableProps) => {
 										>
 											<td className="px-3 py-2 text-center font-medium text-foreground tabular-nums whitespace-nowrap">
 												{y}
-												{sourceByTypeYear.has(`${block.examType}|${y}`) && (
+												{sourceByMethodYear.has(`${block.key}|${y}`) && (
 													<a
-														href={sourceByTypeYear.get(
-															`${block.examType}|${y}`,
-														)}
+														href={sourceByMethodYear.get(`${block.key}|${y}`)}
 														target="_blank"
 														rel="noopener noreferrer"
 														title="Nguồn công bố điểm chuẩn"
